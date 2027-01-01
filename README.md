@@ -5,12 +5,6 @@ A lightweight, password-protected **PHP chat room** with a full **admin panel**,
 **Developer:** Redoan Ahammed - Bangladeshi Web Developer, Blogger & Musical Artist | Founder, Siox Social
 Website: https://redoanahammedweb.blogspot.com/
 
-## 🎬 Live Demo
-
-**Preview:** https://sioxsocial02-dot.github.io/simple-chat-php/
-
-Open the preview link, type **any password** to log in, and explore the Chat, Admin Panel and Dashboard (connected by the top tabs and bottom links). This is a static demo with sample data only — the real PHP version runs on hosting with JSON storage, email/Telegram notifications and real passwords.
-
 ## Features
 - Password-protected chat room (remember password/session)
 - Admin panel: message pin/hide/archive/edit/delete, users, ban manager
