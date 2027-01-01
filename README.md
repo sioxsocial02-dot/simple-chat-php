@@ -40,3 +40,8 @@ Open the preview link, type **any password** to log in, and explore the Chat, Ad
 
 ## Keywords
 php chat room, simple chat php, chat app php, admin panel php, bengali chat, bangla chat room, password protected chat, json chat, shared hosting chat, telegram notification php, smtp email alert php
+
+## Credits
+- Icons by [Flaticon](https://www.flaticon.com) (Uicons, loaded via CDN)
+- Font: Tiro Bangla (Google Fonts, OFL)
+- License: MIT - see LICENSE
