@@ -509,14 +509,11 @@ body{font-family:'Tiro Bangla',serif;background:var(--bg);color:var(--text);over
 #view-dash .tab-btn{padding:7px 13px;font-size:.8rem}
 #view-dash .stat-grid{gap:10px}
 #view-dash .nav-title{font-size:.9rem}
-#demoBanner{position:fixed;bottom:0;left:0;right:0;z-index:999;background:rgba(13,17,23,.92);border-top:1px solid #2a3444;color:#8b949e;font-size:.72rem;text-align:center;padding:4px 8px;font-family:'Tiro Bangla',serif}
-#demoBanner a{color:#00b89c}
-body{padding-bottom:24px}
 .view{display:none}.view.on{display:block}
-#view-chat.on{display:flex;flex-direction:column;height:calc(100vh - 24px)}
+#view-chat.on{display:flex;flex-direction:column;height:100dvh}
 .chat-page{flex:1;display:flex;flex-direction:column;min-height:0}
 .chat-area{flex:1;overflow-y:auto}
-@media(max-width:640px){#view-admin .admin-main,#view-dash .main{padding:14px}#view-admin .topnav,#view-dash .topnav{flex-wrap:wrap;padding:10px 14px}.header-title{font-size:.85rem}}
+@media(max-width:640px){#view-admin .admin-main,#view-dash .dash-main{padding:14px}#view-admin .topnav,#view-dash .topnav{flex-wrap:wrap;padding:10px 14px}.header-title{font-size:.85rem}}
 .toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#161b22;border:1px solid #00b89c;color:#e6edf3;padding:10px 18px;border-radius:10px;z-index:1000;display:none;font-size:.85rem}
 </style></head><body>
 <div class="toast" id="toast"></div>
@@ -525,7 +522,7 @@ body{padding-bottom:24px}
 <div class="view on" id="view-login"><div class="login-scene"><div class="login-grid"></div><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
 <div class="login-card"><div class="login-logo"><i class="fi fi-rr-comment"></i></div><h1 class="login-title">Simple Chat</h1><p class="login-sub">আপনার পাসওয়ার্ড দিয়ে প্রবেশ করুন</p>
 <form id="loginForm"><div class="field-wrap"><span class="field-icon"><i class="fi fi-rr-key"></i></span><input type="password" id="pwInput" class="field-input" placeholder="পাসওয়ার্ড লিখুন" required><button type="button" class="eye-btn" data-eye="pwInput"><i class="fi fi-rr-eye"></i></button></div>
-<div style="margin:14px 0;display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted)"><input type="checkbox" id="remember" checked style="accent-color:var(--teal);width:16px;height:16px"><label for="remember">পাসওয়ার্ড ও সেশন মনে রাখুন (Remember Password)</label></div>
+<div style="margin-bottom:20px;display:flex;align-items:center;gap:8px;font-size:.88rem;color:var(--muted)"><input type="checkbox" id="remember" checked style="accent-color:var(--teal);width:18px;height:18px;cursor:pointer"><label for="remember" style="cursor:pointer;user-select:none">পাসওয়ার্ড ও সেশন মনে রাখুন (Remember Password)</label></div>
 <button class="btn-login" type="submit">প্রবেশ করুন</button></form>
 <div style="text-align:center;margin-top:24px"><a href="#" data-go="admin-login" style="color:var(--muted);font-size:.85rem;text-decoration:none"><i class="fi fi-rr-lock"></i> Admin Panel</a> &nbsp;·&nbsp; <a href="#" data-go="dash" style="color:var(--muted);font-size:.85rem;text-decoration:none"><i class="fi fi-rr-stats"></i> Dashboard</a></div>
 </div></div></div>
@@ -535,8 +532,6 @@ body{padding-bottom:24px}
 <div class="chat-header"><div class="header-avatar"><i class="fi fi-rr-comment"></i></div><div class="header-info"><div class="header-title">Simple Chat Room</div><div class="header-status">সংযুক্ত</div></div>
 <button class="search-toggle" id="searchToggle" title="খুঁজুন"><i class="fi fi-rr-search"></i></button>
 <button class="refresh-btn" id="refreshBtn" title="রিফ্রেশ করুন"><i class="fi fi-rr-refresh"></i></button>
-<a href="#" class="header-logout" data-go="admin-login"><i class="fi fi-rr-lock"></i> Admin</a>
-<a href="#" class="header-logout" data-go="dash"><i class="fi fi-rr-stats"></i> Dashboard</a>
 <a href="#" class="header-logout" id="logoutBtn"><i class="fi fi-rr-sign-out-alt"></i> বের হন</a></div>
 <div class="announcement-banner info" id="noticeBanner" style="display:none"><i class="fi fi-rr-bullhorn"></i><span style="flex:1" id="noticeText"></span></div>
 <div class="pinned-banner" id="pinnedBanner"><i class="fi fi-rr-bookmark"></i><span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" id="pinnedText">পিন বার্তা</span><i class="fi fi-rr-angle-small-down"></i></div>
@@ -563,7 +558,7 @@ body{padding-bottom:24px}
 <div class="nav-links"><a class="nav-link" href="#" data-go="dash"><i class="fi fi-rr-stats"></i> Dashboard</a><a class="nav-link" href="#" data-go="chat"><i class="fi fi-rr-comment"></i> Chat Room</a><a class="nav-link danger" href="#" id="adminLogout"><i class="fi fi-rr-sign-out"></i> লগআউট</a></div></nav>
 <div class="admin-main"><div class="stat-grid" id="adminStats"></div>
 <div class="tab-bar" id="adminTabs"></div><div id="adminPanels"></div>
-</div></div></div></div>
+</div><div class="admin-footer"><i class="fi fi-rr-lock"></i> Simple Chat Admin Panel · 2027 · Asia/Dhaka Timezone · Demo</div></div></div></div>
 
 <!-- DASHBOARD -->
 <div class="view" id="view-dash-wrap"><div id="view-dash">
@@ -571,33 +566,32 @@ body{padding-bottom:24px}
 <div class="refresh-toggle" id="refreshToggle"><i class="fi fi-rr-refresh"></i> <span>অটো-রিফ্রেশ (১ মিনিট)</span></div>
 <div class="nav-links"><button type="button" class="nav-link" id="backupBtn" style="background:none;cursor:pointer;font-family:inherit"><i class="fi fi-rr-download"></i> ব্যাকআপ</button>
 <a class="nav-link admin" href="#" data-go="admin-login"><i class="fi fi-rr-lock"></i> Admin</a><a class="nav-link" href="#" data-go="chat"><i class="fi fi-rr-arrow-left"></i> চ্যাট</a></div></nav>
-<div class="main" style="padding:24px;max-width:1240px;margin:0 auto">
+<div class="dash-main">
 <div class="tab-bar" id="dashTabs"></div><div id="dashPanels"></div>
-</div></div></div>
+</div><div class="dash-footer">Tutor Dashboard · ডেটা সংরক্ষণ ৫ মাস · Asia/Dhaka · Demo</div></div></div>
 
-<div id="demoBanner">🎬 Demo Preview — আসল PHP version hosting-এ চলে · যেকোনো password দিয়ে login · <a href="https://github.com/sioxsocial02-dot/simple-chat-php">GitHub Repository</a></div>
 <script>const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
-let S;try{S=JSON.parse(localStorage.getItem('sc_demo_v3'))}catch(e){}
+let S;try{S=JSON.parse(localStorage.getItem('sc_demo_v4'))}catch(e){}
 if(!S||!S.msgs){const now=Date.now(),d=864e5;S={msgs:[
 {id:1,name:'REDOAN',text:'আসসালামু আলাইকুম! Simple Chat-এ স্বাগতম 👋',ts:now-2*d,own:0},
-{id:2,name:'Demo User',text:'ওয়ালাইকুম আসসালাম! এটা কি demo preview?',ts:now-2*d+36e5,own:0},
-{id:3,name:'REDOAN',text:'হ্যাঁ, এটা GitHub Pages demo। যেকোনো password দিয়ে login করা যায়, আর Admin Panel ও Dashboard-ও connected আছে।',ts:now-d,own:1,pinned:1},
-{id:4,name:'Demo User',text:'বাহ! Message পাঠানো, search, pin — সবই কাজ করছে দেখছি 😊',ts:now-d+72e5,own:0},
-{id:5,name:'REDOAN',text:'আজকের বার্তা — নিজে একটা message পাঠিয়ে দেখুন!',ts:now-36e5,own:1}],
-notice:{on:1,text:'Demo Preview চলছে — আসল PHP version hosting-এ আছে।',type:'info'},
+{id:2,name:'Guest',text:'ওয়ালাইকুম আসসালাম! কেমন আছেন?',ts:now-2*d+36e5,own:0},
+{id:3,name:'REDOAN',text:'আলহামদুলিল্লাহ ভালো আছি। সবাইকে Simple Chat-এ স্বাগতম!',ts:now-d,own:1,pinned:1},
+{id:4,name:'Guest',text:'ধন্যবাদ! 😊',ts:now-d+72e5,own:0},
+{id:5,name:'REDOAN',text:'আজকের বার্তা — সবাই ভালো থাকবেন।',ts:now-36e5,own:1}],
+notice:{on:0,text:'',type:'info'},
 settings:{email:1,telegram:0,maintenance:0,badwords:'',adminEmail:'',sender:'Simple Chat Admin Alert',timeout:120,redirect:'https://www.google.com'},
-banned:[],audit:[{ts:now-d,action:'Admin Login',desc:'Demo admin login'}],visits:128,logins:14};save()}
-function save(){localStorage.setItem('sc_demo_v3',JSON.stringify(S))}
+banned:[],audit:[{ts:now-d,action:'Admin Login',desc:'Admin panel login successful'}],visits:128,logins:14};save()}
+function save(){localStorage.setItem('sc_demo_v4',JSON.stringify(S))}
 function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
 function audit(a,d){S.audit.unshift({ts:Date.now(),action:a,desc:d});save()}
-function show(v){$$('.view').forEach(e=>e.classList.remove('on'));const map={login:'#view-login',chat:'#view-chat','admin-login':'#view-admin-login',admin:'#view-admin-wrap',dash:'#view-dash-wrap'};$(map[v]).classList.add('on');document.title=v==='admin'||v==='admin-login'?'Admin Panel · Simple Chat':v==='dash'?'Dashboard · Simple Chat':'Simple Chat';if(v==='chat')renderChat();if(v==='admin')renderAdmin();if(v==='dash')renderDash();window.scrollTo(0,0)}
+function show(v){$$('.view').forEach(e=>e.classList.remove('on'));const map={login:'#view-login',chat:'#view-chat','admin-login':'#view-admin-login',admin:'#view-admin-wrap',dash:'#view-dash-wrap'};$(map[v]).classList.add('on');document.title=v==='admin'||v==='admin-login'?'Admin Panel · Simple Chat':v==='dash'?'Dashboard · Simple Chat':'Simple Chat';if(v==='chat')renderChat();if(v==='admin')renderAdmin();if(v==='dash')renderDash();document.body.style.overflow=(v==='chat'||v==='login'||v==='admin-login')?'hidden':'auto';history.replaceState(null,'',v==='admin'||v==='admin-login'?'#admin':v==='dash'?'#dashboard':'#');window.scrollTo(0,0)}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();show(g.dataset.go)}
 const eye=e.target.closest('[data-eye]');if(eye){const i=document.getElementById(eye.dataset.eye);i.type=i.type==='password'?'text':'password';eye.innerHTML='<i class="fi fi-rr-eye'+(i.type==='password'?'':'-crossed')+'"></i>'}});
-$('#loginForm').onsubmit=e=>{e.preventDefault();if($('#remember').checked)localStorage.setItem('sc_demo_session','1');S.logins++;save();show('chat');toast('স্বাগতম!')};
-$('#adminLoginForm').onsubmit=e=>{e.preventDefault();audit('Admin Login','Demo admin login');show('admin')};
-$('#logoutBtn').onclick=e=>{e.preventDefault();localStorage.removeItem('sc_demo_session');show('login')};
+$('#loginForm').onsubmit=e=>{e.preventDefault();if($('#remember').checked)localStorage.setItem('sc_demo_session4','1');S.logins++;save();show('chat');toast('স্বাগতম!')};
+$('#adminLoginForm').onsubmit=e=>{e.preventDefault();audit('Admin Login','Admin panel login successful');show('admin')};
+$('#logoutBtn').onclick=e=>{e.preventDefault();localStorage.removeItem('sc_demo_session4');show('login')};
 $('#adminLogout').onclick=e=>{e.preventDefault();show('admin-login')};
 const fmtT=ts=>new Date(ts).toLocaleTimeString('bn-BD',{hour:'numeric',minute:'2-digit'});
 const fmtD=ts=>{const d=new Date(ts),t=new Date();if(d.toDateString()===t.toDateString())return'আজ';if(new Date(t-864e5).toDateString()===d.toDateString())return'গতকাল';return d.toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'})};
@@ -633,7 +627,7 @@ else if(aTab==='users')h='<div class="section-header"><div class="section-title"
 else if(aTab==='broadcast')h='<div class="section-header"><div class="section-title"><i class="fi fi-rr-bullhorn"></i> ব্রডকাস্ট নোটিশ</div></div><form id="bcForm" style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:18px;display:grid;gap:12px"><label><input type="checkbox" id="bcOn" '+(S.notice.on?'checked':'')+'> নোটিশ সক্রিয় করুন</label><textarea id="bcText" class="field-in" rows="3" placeholder="নোটিশের লেখা">'+esc(S.notice.text)+'</textarea><select id="bcType" class="field-in">'+[['info','তথ্য (Info)'],['warning','সতর্কতা (Warning)'],['danger','জরুরি (Urgent)']].map(o=>'<option value="'+o[0]+'"'+(S.notice.type===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select><button class="btn-admin-login">নোটিশ প্রকাশ করুন</button></form>';
 else if(aTab==='ban-manager')h='<div class="section-header"><div class="section-title"><i class="fi fi-rr-ban"></i> ব্যান ম্যানেজার</div></div><form id="banForm" style="display:flex;gap:8px;margin-bottom:14px"><input id="banName" class="field-in" placeholder="Username" required><button class="btn-admin-login" style="width:auto;padding:10px 20px">ব্যান করুন</button></form>'+(S.banned.length?S.banned.map(u=>'<div class="msg-card" style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px;display:flex"><b style="flex:1">'+esc(u)+'</b><button class="tab-btn" data-ban="'+esc(u)+'">আনব্যান</button></div>').join(''):'<p style="color:var(--muted)">কোনো ব্যান নেই</p>');
 else if(aTab==='settings')h='<div class="section-header"><div class="section-title"><i class="fi fi-rr-envelope"></i> ইমেইল ও মডারেশন সেটিংস</div></div><form id="setForm" style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:18px;display:grid;gap:12px"><label><input type="checkbox" id="setEmail" '+(S.settings.email?'checked':'')+'> Email notifications</label><input id="setAdminEmail" class="field-in" placeholder="Admin email" value="'+esc(S.settings.adminEmail)+'"><input id="setSender" class="field-in" placeholder="Sender name" value="'+esc(S.settings.sender)+'"><label><input type="checkbox" id="setTg" '+(S.settings.telegram?'checked':'')+'> Telegram alerts</label><label>অশালীন শব্দ ফিল্টার<textarea id="setBad" class="field-in" rows="2" placeholder="comma দিয়ে আলাদা করুন">'+esc(S.settings.badwords)+'</textarea></label><button class="btn-admin-login">সেভ করুন (Save Changes)</button></form>';
-else if(aTab==='security')h='<div class="section-header"><div class="section-title"><i class="fi fi-rr-key"></i> পাসওয়ার্ড ও অ্যাক্সেস সেটিংস</div></div><form id="secForm" style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:18px;display:grid;gap:12px"><input type="password" class="field-in" placeholder="নতুন চ্যাট পাসওয়ার্ড (demo: যেকোনো password চলবে)"><input type="password" class="field-in" placeholder="নতুন Admin পাসওয়ার্ড"><label>Failed-login redirect URL<input id="secRedirect" class="field-in" value="'+esc(S.settings.redirect)+'"></label><label>Auto-logout (মিনিট)<input id="secTimeout" type="number" class="field-in" value="'+S.settings.timeout+'"></label><label><input type="checkbox" id="secMaint" '+(S.settings.maintenance?'checked':'')+'> Maintenance mode</label><button class="btn-admin-login">অ্যাক্সেস সেটিংস সংরক্ষণ করুন</button></form>';
+else if(aTab==='security')h='<div class="section-header"><div class="section-title"><i class="fi fi-rr-key"></i> পাসওয়ার্ড ও অ্যাক্সেস সেটিংস</div></div><form id="secForm" style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:18px;display:grid;gap:12px"><input type="password" class="field-in" placeholder="নতুন চ্যাট পাসওয়ার্ড"><input type="password" class="field-in" placeholder="নতুন Admin পাসওয়ার্ড"><label>Failed-login redirect URL<input id="secRedirect" class="field-in" value="'+esc(S.settings.redirect)+'"></label><label>Auto-logout (মিনিট)<input id="secTimeout" type="number" class="field-in" value="'+S.settings.timeout+'"></label><label><input type="checkbox" id="secMaint" '+(S.settings.maintenance?'checked':'')+'> Maintenance mode</label><button class="btn-admin-login">অ্যাক্সেস সেটিংস সংরক্ষণ করুন</button></form>';
 else if(aTab==='audit')h='<div class="section-header"><div class="section-title"><i class="fi fi-rr-shield-check"></i> অডিট লগ</div></div>'+S.audit.map(a=>'<div class="msg-card" style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:8px"><b>'+esc(a.action)+'</b> — '+esc(a.desc)+'<div style="color:var(--muted);font-size:.78rem">'+new Date(a.ts).toLocaleString('bn-BD')+'</div></div>').join('');
 $('#adminPanels').innerHTML=h;
 $$('#adminTabs [data-atab]').forEach(b=>b.onclick=()=>{aTab=b.dataset.atab;renderAdmin()});
@@ -661,13 +655,13 @@ h+='<div class="section-header"><div class="section-title"><i class="fi fi-rr-ch
 h+='<div class="section-header" style="margin-top:22px"><div class="section-title"><i class="fi fi-rr-comment"></i> সর্বশেষ বার্তা</div></div>'+msgCardsDash(alive.slice(-5).reverse())}
 else if(dTab==='messages')h='<div class="search-bar" style="display:flex;gap:8px;margin-bottom:14px"><input id="dashSearch" placeholder="বার্তা খুঁজুন..."></div><div id="dashMsgList">'+msgCardsDash(alive.slice().reverse())+'</div>';
 else if(dTab==='users')h=users().map(u=>{const n=S.msgs.filter(m=>m.name===u).length,pct=Math.round(n/Math.max(1,alive.length)*100);return'<div class="lb-row" style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px"><b>'+esc(u)+'</b> <span class="lb-count">'+n+'</span><div class="lb-bar-fill" style="width:'+pct+'%;height:6px;border-radius:4px;margin-top:8px"></div></div>'}).join('');
-else if(dTab==='visits')h='<div class="stat-grid"><div class="stat-card"><div class="stat-label">মোট ভিজিট</div><div class="stat-value c-purple">'+S.visits+'</div><div class="stat-sub">৫ মাসের রেকর্ড</div></div></div><p style="color:var(--muted)">Demo preview — visit log আসল hosting version-এ থাকে।</p>';
+else if(dTab==='visits')h='<div class="stat-grid"><div class="stat-card"><div class="stat-label">মোট ভিজিট</div><div class="stat-value c-purple">'+S.visits+'</div><div class="stat-sub">৫ মাসের রেকর্ড</div></div></div>';
 else if(dTab==='audit')h=S.audit.map(a=>'<div class="msg-card" style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:8px"><b>'+esc(a.action)+'</b> — '+esc(a.desc)+'<div style="color:var(--muted);font-size:.78rem">'+new Date(a.ts).toLocaleString('bn-BD')+'</div></div>').join('');
 $('#dashPanels').innerHTML=h;
 $$('#dashTabs [data-dtab]').forEach(b=>b.onclick=()=>{dTab=b.dataset.dtab;renderDash()});
 const ds=$('#dashSearch');if(ds)ds.oninput=()=>{const q=ds.value.toLowerCase();$('#dashMsgList').innerHTML=msgCardsDash(alive.filter(m=>m.text.toLowerCase().includes(q)||m.name.toLowerCase().includes(q)).reverse())}}
 function msgCardsDash(list){if(!list.length)return'<p style="color:var(--muted)">কোনো বার্তা নেই</p>';return list.map(m=>'<div class="msg-card" style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px"><div class="msg-card-header"><span class="msg-sender">'+esc(m.name)+'</span><span class="msg-time">'+fmtD(m.ts)+', '+fmtT(m.ts)+'</span></div><div>'+esc(m.text)+'</div></div>').join('')}
-$('#backupBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download='chat_backup_demo.json';a.click()};
+$('#backupBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download='chat_backup.json';a.click()};
 $('#refreshToggle').onclick=()=>{renderDash();toast('রিফ্রেশ হয়েছে ✓')};
-if(localStorage.getItem('sc_demo_session'))show('chat');
+if(location.hash==='#admin')show('admin-login');else if(location.hash==='#dashboard')show('dash');else if(localStorage.getItem('sc_demo_session4'))show('chat');
 </script></body></html>
