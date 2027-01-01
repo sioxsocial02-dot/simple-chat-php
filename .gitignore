@@ -1,0 +1,7 @@
+settings.json
+messages.json
+active_users.json
+banned_users.json
+login_log.json
+visit_log.json
+*.log
